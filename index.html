@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinica MediCare - Reserva de Citas</title>
+ 
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+ 
+    <!-- Flatpickr (Datepicker) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+ 
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.23.0/sweetalert2.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.23.0/sweetalert2.min.js"></script>
+ 
+    <!-- AOS (Animaciones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+ 
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+ 
+<header>
+    <div>
+        <h1>Clinica MediCare</h1>
+        <span>Sistema de Reserva de Citas</span>
+    </div>
+</header>
+ 
+<main>
+ 
+    <!-- FORMULARIO -->
+    <section data-aos="fade-right" data-aos-duration="600">
+        <div class="card">
+            <h2 class="card-title">Nueva Cita Medica</h2>
+            <p class="card-subtitle">Complete el formulario para agendar su cita.</p>
+ 
+            <div id="formReserva">
+ 
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" placeholder="Ej. Ana Garcia Lopez">
+                </div>
+ 
+                <div class="form-group">
+                    <label for="correo">Correo electronico</label>
+                    <input type="email" id="correo" placeholder="correo@ejemplo.com">
+                </div>
+ 
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="fecha">Fecha de cita</label>
+                        <input type="text" id="fecha" placeholder="Seleccione fecha" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="servicio">Tipo de servicio</label>
+                        <select id="servicio">
+                            <option value="">-- Seleccione --</option>
+                            <option value="Medicina General">Medicina General</option>
+                            <option value="Pediatria">Pediatria</option>
+                            <option value="Cardiologia">Cardiologia</option>
+                            <option value="Dermatologia">Dermatologia</option>
+                            <option value="Odontologia">Odontologia</option>
+                            <option value="Nutricion">Nutricion</option>
+                        </select>
+                    </div>
+                </div>
+ 
+                <div class="form-group">
+                    <label>Horarios disponibles</label>
+                    <div id="contenedor-horarios">
+                        <p class="horarios-placeholder">Seleccione primero una fecha.</p>
+                    </div>
+                    <input type="hidden" id="hora-seleccionada">
+                </div>
+ 
+                <button class="btn-reservar" id="btnReservar">Confirmar Cita</button>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- LISTA DE CITAS -->
+    <section data-aos="fade-left" data-aos-duration="600" data-aos-delay="150">
+        <div class="card">
+            <h2 class="card-title">Citas Registradas</h2>
+            <p class="card-subtitle">Historial de citas agendadas.</p>
+            <div id="lista-citas">
+                <div class="empty-state">
+                    <p>Aun no hay citas registradas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+</main>
+ 
+<script src="js/script.js"></script>
+</body>
+</html>
